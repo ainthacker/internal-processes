@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilgisayarın İçinde</title>
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header>
+  <h1>Bilgisayarın İçinde</h1>
+  <nav aria-label="Etaplar" id="harita"></nav>
+</header>
+<div id="tahta" aria-label="Bilgisayarın parçaları"></div>
+<main id="sayfa"></main>
+<div id="terim" role="dialog" aria-live="polite" hidden></div>
+<script src="js/cekirdek/bit.js"></script>
+<script src="js/cekirdek/cpu.js"></script>
+<script src="js/sozluk.js"></script>
+<script src="js/oyun.js"></script>
+<script src="js/etaplar/0-guc.js"></script>
+<script src="js/etaplar/1-bit.js"></script>
+<script src="js/etaplar/2-cpu.js"></script>
+<script>Oyun.basla();</script>
+</body>
+</html>

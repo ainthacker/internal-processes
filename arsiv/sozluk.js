@@ -1,0 +1,25 @@
+/* Oyun içinde altı noktalı terimlerin tanımları. */
+var Sozluk = {
+  'firmware': 'Bir donanımın içindeki kalıcı çipte duran yazılım. Bilgisayar açılınca ilk çalışan yazılım budur.',
+  'uefi': 'Modern PC\'lerin anakart firmware standardı. Donanımı hazırlar, sonra bootloader\'ı bulup başlatır. Eski BIOS\'un yerini aldı.',
+  'post': 'Power-On Self-Test. Firmware\'in açılışta temel donanımı denetlemesi.',
+  'bootloader': 'İşletim sistemini diskten RAM\'e yükleyip ona kontrolü veren küçük program. Windows\'ta bu işi Boot Manager ve winload.efi birlikte yapar.',
+  'kernel': 'İşletim sisteminin çekirdeği. Belleği, process\'leri ve aygıtları yönetir, CPU\'nun tam yetkili modunda çalışır. Windows\'taki dosyası ntoskrnl.exe.',
+  'driver': 'Belirli bir aygıtla nasıl konuşulacağını bilen yazılım. Kernel\'in genel isteğini o aygıtın anladığı register işlemlerine çevirir.',
+  'process': 'Çalışan bir programın kabı: kendi bellek alanı, açık kaynakları ve en az bir thread\'i vardır.',
+  'registry': 'Windows\'un ayar veritabanı. CPU register\'ı ile ilgisi yoktur, yalnızca adları benzer.',
+  'register': 'Bir çipin içindeki çok küçük ve çok hızlı saklama yeri. CPU\'nun kendi register\'ları vardır, aygıtların da vardır.',
+  'bit': 'İki durumdan birini tutan en küçük bilgi: 0 ya da 1.',
+  'byte': '8 bit. 256 farklı değer alabilir (0-255).',
+  'transistör': 'Elektrikle açılıp kapanan çok küçük anahtar. Modern bir CPU\'da milyarlarca tane vardır.',
+  'hex': '16\'lık sayı sistemi. Bir hex basamağı tam 4 bittir, bu yüzden bir byte iki basamakla yazılır.',
+  'uart': 'Byte\'ları tek telden sırayla gönderip alan basit donanım. Seri portun içindeki çip budur.',
+  'system call': 'Bir programın kernel\'den iş istemesi. CPU, kernel\'in belirlediği giriş noktasından kernel mode\'a geçer.',
+  'interrupt': 'Bir aygıtın CPU\'ya "benimle ilgilen" demesi. CPU yaptığı işi kısa süre bırakıp ilgili kernel kodunu çalıştırır.',
+  'irp': 'I/O Request Packet. Windows\'ta bir aygıt isteğini taşıyan kernel veri yapısı. Driver\'dan driver\'a iletilir.',
+  'parity': 'Bitlere eklenen tek bir denetim biti. Even parity\'de toplam 1 sayısını çift yapar.',
+  'instruction': 'CPU\'nun yapabildiği tek bir iş: kopyala, topla, karşılaştır, atla gibi. Bellekte byte olarak durur.',
+  'rip': 'x86-64\'te sıradaki instruction\'ın adresini tutan register (instruction pointer).',
+  'flag': 'Son işlemin sonucu hakkında tek bitlik not. ZF (Zero Flag) sonuç sıfırsa 1 olur.',
+  'opcode': 'Instruction\'ın hangi iş olduğunu söyleyen byte ya da byte\'lar.'
+};
