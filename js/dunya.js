@@ -33,6 +33,6 @@ var Dunya = (function () {
   D.led = function (ad) { var l = D.mb.userData.led; for (var k in l) { l[k].m.emissiveIntensity = k === ad ? 3 : 0; l[k].s.visible = k === ad; } };
   D.nesne = function (id) { var u = D.kasa.userData; return D.parcalar[id] || { psu: u.psu, flash: D.mb.userData.flash, dugme: u.dugme, cam: u.cam, monitor: D.oda.monitor }[id]; };
   D.yer = function (id) { var o = D.nesne(id), b = new T.Box3().setFromObject(o); return b.getCenter(new T.Vector3()); };
-  D.AD = { cpu: 'CPU (işlemci)', sogutucu: 'CPU soğutucusu', ram: 'RAM', ssd: 'SSD', gpu: 'GPU (ekran kartı)', k24: '24 pinli anakart güç kablosu', k8: 'CPU güç kablosu', kgpu: 'GPU güç kablosu', psu: 'Güç kaynağı', flash: 'UEFI firmware çipi', dugme: 'Güç düğmesi', cam: 'Cam kapak', monitor: 'Monitör' };
+  D.AD = { cpu: 'CPU (işlemci)', sogutucu: 'CPU cooler', ram: 'RAM', ssd: 'SSD', gpu: 'GPU (graphics card)', k24: '24 pinli motherboard güç kablosu', k8: 'CPU güç kablosu', kgpu: 'GPU güç kablosu', psu: 'Power supply', flash: 'UEFI firmware chip\'i', dugme: 'Güç düğmesi', cam: 'Cam kapak', monitor: 'Monitör' };
   return D;
 })();

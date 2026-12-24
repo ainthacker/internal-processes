@@ -64,7 +64,7 @@ var Oyun = (function () {
     Dunya.guc(true); M.ses.fan(false); Ekran.goster('masaustu'); M.bakis.serbest = false; Dunya.kasa.userData.cam.visible = false;
     M.kamera(V(-1.2, 3.9, 11), V(-1.1, 2.1, 0), 10); var n = nesil, dur = M.her(function (_, t) { if (n !== nesil) return dur(); M.bakis.a = -.02 + Math.sin(t * .13) * .17; });
     perde(false); var m = menuAc(), sonraki = Math.min(kayit.biten, bolumler.length - 1), v = vadeli().length;
-    m.append(h('h1', {}, 'Bilgisayarın İçinde'), h('p', { cls: 'slogan' }, 'Kasayı aç, parçaları tak, çipin içine in. Bir bilgisayarın nasıl çalıştığını onu kendin çalıştırarak öğren.'),
+    m.append(h('h1', {}, 'Bilgisayarın İçinde'), h('p', { cls: 'slogan' }, 'Kasayı aç, parçaları tak, chip\'in içine in. Bir bilgisayarın nasıl çalıştığını onu kendin çalıştırarak öğren.'),
       h('div', { cls: 'liste' }, h('button', { cls: 'ana', onclick: function () { oyna(sonraki); } }, kayit.biten ? (kayit.biten >= bolumler.length ? 'Son bölümü yeniden oyna' : 'Devam et') : 'Oyuna başla'),
         h('button', { onclick: bolumSec }, 'Bölümler'), h('button', { onclick: defter }, 'Defter' + (v ? ' (' + v + ' tekrar)' : '')),
         h('button', { onclick: function () { kayit.ses = !kayit.ses; M.ses.ac(kayit.ses); sakla(); this.textContent = 'Ses: ' + (kayit.ses ? 'açık' : 'kapalı'); } }, 'Ses: ' + (kayit.ses ? 'açık' : 'kapalı'))));
@@ -105,7 +105,7 @@ var Oyun = (function () {
   return {
     ekle: function (b) { bolumler.push(b); }, oyna: oyna, menu: anaMenu, cikis: null, ipucu: null, bolumler: bolumler,
     basla: function () {
-      try { M.basla(); } catch (e) { el('perde').hidden = true; menuAc(true).append(h('h2', {}, '3D görüntü açılamadı'), h('p', {}, 'Bu oyun WebGL kullanır. Tarayıcında donanım hızlandırmasını açıp yeniden dene.')); return; }
+      try { M.basla(); } catch (e) { el('perde').hidden = true; menuAc(true).append(h('h2', {}, '3D görüntü açılamadı'), h('p', {}, 'Bu oyun WebGL kullanır. Browser\'ında hardware acceleration\'ı açıp yeniden dene.')); return; }
       M.ses.ac(kayit.ses); el('durBtn').onclick = duraklat; addEventListener('keydown', function (e) { if (e.key === 'Escape') duraklat(); }); Dunya.ilk(); anaMenu();
     }
   };

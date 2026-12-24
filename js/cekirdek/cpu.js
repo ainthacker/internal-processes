@@ -78,7 +78,7 @@
     } else if (op === 0x90) sonuc(1, 'nop', null, function () {});
     else if (op === 0xF4) sonuc(1, 'hlt', null, function (c) { c.durdu = true; });
     if (k) { k.bayt = Array.prototype.slice.call(m, a, a + k.uz); return k; }
-    return { adres: a, uz: 1, bayt: [op], metin: GECERSIZ.indexOf(op) >= 0 ? '(geçersiz)' : op === 0 ? '(boş bellek)' : '(bilinmiyor)',
+    return { adres: a, uz: 1, bayt: [op], metin: GECERSIZ.indexOf(op) >= 0 ? '(geçersiz)' : op === 0 ? '(boş memory)' : '(bilinmiyor)',
       hata: GECERSIZ.indexOf(op) >= 0 ? 'UD' : 'bilinmiyor' };
   };
   // Bir komutu bitirir: fetch, decode, execute.

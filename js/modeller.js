@@ -39,7 +39,7 @@ var Model = (function () {
 
   /* --- Takılan parçalar: takılı hallerinde z ekseni anakarttan dışarı bakar --- */
   var parca = {
-    cpu: function () { var g = new T.Group(); kutu(.42, .42, .025, mat(0x1d5b3a, .6), 0, 0, .012, g); yuvarlak(.34, .34, .05, .03, R.gumus, 0, 0, .05, g); yazili(.26, .2, mat(0, .3, .85), '#b9bec5', [['CPU', .3, 700], ['8 çekirdek  4,2 GHz', .12, 500]], '#4a4f55', 0, 0, .0765, g); var u = new T.Mesh(new T.CircleGeometry(.018, 3), R.altin); u.position.set(-.19, -.19, .027); g.add(u); return g; },
+    cpu: function () { var g = new T.Group(); kutu(.42, .42, .025, mat(0x1d5b3a, .6), 0, 0, .012, g); yuvarlak(.34, .34, .05, .03, R.gumus, 0, 0, .05, g); yazili(.26, .2, mat(0, .3, .85), '#b9bec5', [['CPU', .3, 700], ['8 core  4,2 GHz', .12, 500]], '#4a4f55', 0, 0, .0765, g); var u = new T.Mesh(new T.CircleGeometry(.018, 3), R.altin); u.position.set(-.19, -.19, .027); g.add(u); return g; },
     sogutucu: function () { var g = new T.Group(), f = new T.Group(); kutu(.42, .42, .07, R.bakir, 0, 0, .035, g);
       for (var i = 0; i < 26; i++) kutu(.62, 1.14, .012, R.gumus, -.04, 0, .3 + i * .037, f); g.add(f);
       [-.4, -.15, .15, .4].forEach(function (y) { [-.18, .1].forEach(function (x) { var s = silindir(.03, 1.2, R.bakir, x, y, .65, g, 12); s.rotation.x = PI / 2; }); });
@@ -90,7 +90,7 @@ var Model = (function () {
     [[.95, .5], [.95, 4.35]].forEach(function (a) { kutu(.05, a[0], 2.12, R.koyu, -2.2, a[1], 0, g); }); kutu(.05, 2.9, .16, R.koyu, -2.2, 2.4, -.98, g); kutu(.05, 2.9, .5, R.koyu, -2.2, 2.4, .8, g);
     [[-2.17, 2.35], [2.17, 2.35]].forEach(function (p) { kutu(.06, 4.6, .06, R.siyah, p[0], p[1], 1.05, g); }); [[-1.8, .85], [1.8, .85], [-1.8, -.85], [1.8, -.85]].forEach(function (p) { silindir(.13, .1, R.plastik, p[0], -.05, p[1], g); });
     var mb = anakart(); mb.position.set(-.75, 2.75, -.98); g.add(mb);
-    var psu = new T.Group(); psu.position.set(-1.3, .52, -.1); yuvarlak(1.6, .84, 1.5, .03, R.siyah, 0, 0, 0, psu); yazili(1.2, .5, mat(0, .6), '#1a1d21', [['GÜÇ KAYNAĞI', .16, 700], ['750 W', .26, 700], ['+12 V   +5 V   +3,3 V', .13, 500]], '#e0b25a', 0, 0, .753, psu); g.add(psu);
+    var psu = new T.Group(); psu.position.set(-1.3, .52, -.1); yuvarlak(1.6, .84, 1.5, .03, R.siyah, 0, 0, 0, psu); yazili(1.2, .5, mat(0, .6), '#1a1d21', [['POWER SUPPLY', .16, 700], ['750 W', .26, 700], ['+12 V   +5 V   +3,3 V', .13, 500]], '#e0b25a', 0, 0, .753, psu); g.add(psu);
     var fanlar = []; [1.05, 2.4, 3.75].forEach(function (y) { var f = fan(1.24, 0x3f8cff); f.rotation.y = -PI / 2; f.position.set(2.0, y, .1); g.add(f); fanlar.push(f); }); var af = fan(1.16, 0x3f8cff); af.rotation.y = PI / 2; af.position.set(-2.05, 3.3, .02); g.add(af); fanlar.push(af);
     var dugme = new T.Group(); dugme.position.set(1.75, 4.69, .5); silindir(.15, .04, R.siyah, 0, 0, 0, dugme); silindir(.115, .07, R.gumus, 0, .02, 0, dugme); var dl = mat(0x222222, .3, 0, { emissive: 0xffffff, emissiveIntensity: .25 }), dh = orgu(new T.TorusGeometry(.13, .012, 8, 40), dl, 0, .035, 0, dugme); dh.rotation.x = PI / 2; g.add(dugme);
     var cam = new T.Group(); cam.position.set(0, 2.35, 1.1); var cm = new T.MeshPhysicalMaterial({ color: 0x8fa3b5, roughness: .05, metalness: 0, transparent: true, opacity: .2, side: T.DoubleSide }); kutu(4.4, 4.56, .035, cm, 0, 0, 0, cam).castShadow = false; [[-2.05, 2.13], [2.05, 2.13], [-2.05, -2.13], [2.05, -2.13]].forEach(function (p) { silindir(.06, .06, R.gumus, p[0], p[1], .03, cam).rotation.x = PI / 2; }); g.add(cam);
