@@ -16,6 +16,8 @@
 <section id="konusma" aria-live="polite" hidden></section>
 <div id="perde"></div>
 <main id="menu" hidden></main>
+<script src="js/dil.js"></script>
+<script>document.documentElement.lang = Dil.kod; document.title = dil('Bilgisayarın İçinde', 'Inside the Computer');</script>
 <script src="lib/three.min.js"></script>
 <script src="js/cekirdek/bit.js"></script>
 <script src="js/cekirdek/cpu.js"></script>
@@ -31,25 +33,29 @@
 <script src="js/dunya.js"></script>
 <script src="js/oyun.js"></script>
 <script src="js/lab.js"></script>
-<script src="js/bolumler/1-olu-kasa.js"></script>
-<script src="js/bolumler/2-ilk-saniyeler.js"></script>
-<script src="js/bolumler/3-cipin-ici.js"></script>
-<script src="js/bolumler/4-anahtar.js"></script>
-<script src="js/bolumler/5-buyuk-depo.js"></script>
-<script src="js/bolumler/6-stack-heap.js"></script>
-<script src="js/bolumler/7-user-kernel.js"></script>
-<script src="js/bolumler/8-process.js"></script>
-<script src="js/bolumler/9-thread.js"></script>
-<script src="js/bolumler/10-virtual-memory.js"></script>
-<script src="js/bolumler/11-interrupt-driver.js"></script>
-<script src="js/bolumler/12-ssd-hdd.js"></script>
-<script src="js/bolumler/13-ntfs-registry.js"></script>
-<script src="js/bolumler/14-gpu.js"></script>
-<script src="js/bolumler/15-ag.js"></script>
-<script src="js/bolumler/16-rf.js"></script>
-<script src="js/bolumler/17-rf-guvenligi.js"></script>
-<script src="js/bolumler/18-son-ariza.js"></script>
-<script src="js/bolumler/19-malware-analizi.js"></script>
+<script>
+Dil.bolumler([
+  '1-olu-kasa',
+  '2-ilk-saniyeler',
+  '3-cipin-ici',
+  '4-anahtar',
+  '5-buyuk-depo',
+  '6-stack-heap',
+  '7-user-kernel',
+  '8-process',
+  '9-thread',
+  '10-virtual-memory',
+  '11-interrupt-driver',
+  '12-ssd-hdd',
+  '13-ntfs-registry',
+  '14-gpu',
+  '15-ag',
+  '16-rf',
+  '17-rf-guvenligi',
+  '18-son-ariza',
+  '19-malware-analizi'
+]);
+</script>
 <script>Oyun.basla();</script>
 </body>
 </html>

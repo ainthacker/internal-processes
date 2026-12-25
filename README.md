@@ -6,6 +6,12 @@ Bir Windows bilgisayarın gerçekte nasıl çalıştığını yaparak öğreten,
 
 `index.html` dosyasına çift tıkla. Kurulum ve internet gerekmez. Bütün bölümleri açık görmek için adresin sonuna `?hepsi` ekle.
 
+## Dil / Language
+
+Ana menüdeki **Dil / Language** düğmesi oyunu Türkçe ya da İngilizce yapar. İngilizce bölümler `js/bolumler/en/` altındadır. Bir bölümü değiştirince iki dosyayı da güncelle: `test/calistir.sh` kodlarının aynı olduğunu denetler.
+
+*The game is available in English: use the **Dil / Language** button in the main menu, or add `?lang=en` to the address.*
+
 ## Bölümler
 
 19 bölüm: güç ve açılış, bit ve mantık, CPU, RAM, stack ve heap, kernel, process, thread, sanal bellek, driver, depolama, dosya sistemi ve registry, GPU, ağ, RF, RF güvenliği, son arıza ve malware analizi. Tam liste: [PLAN.md](PLAN.md)

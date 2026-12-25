@@ -31,7 +31,7 @@
     oyna: async function (b) {
       var lab = Lab.yonet(b), S, i;
       S = await lab.ac(modSahne, 14, 5.6, 4.6); var B1 = [1, 0, 1, 1, 0, 0, 1, 0], B2 = [0, 1, 1, 0, 1, 0, 0, 1], B3 = [1, 1, 0, 1, 0, 0, 0, 1]; S.ciz('ASK', B1);
-      await b.soyle('Bir antenna\'da current hızla ileri geri giderse etrafa <b>electromagnetic wave</b> yayılır, ışık hızında. Saniyedeki cycle (salınım) sayısı <b>frequency</b>\'dir (frekans). Tek düze bir wave bilgi taşımaz. Bilgi, wave\'i <b>değiştirerek</b> bindirilir: modulation.', { gercek: 'çizimde bit başına birkaç cycle var. Gerçek radyoda bir symbol boyunca binlerce cycle geçer.' });
+      await b.soyle('Bir antenna\'da current hızla ileri geri giderse etrafa <b>electromagnetic wave</b> yayılır, ışık hızında. Saniyedeki cycle (salınım) sayısı <b>frequency</b>\'dir (frekans). Tek düze bir wave bilgi taşımaz. Bilgi, wave\'i <b>değiştirerek</b> bindirilir: modulation.', { gercek: 'çizimde bit başına birkaç cycle var. Gerçek radyoda bir symbol boyunca binlerce cycle geçebilir.' });
       await lab.sor('Işık hızı 300 000 km/s. 2,4 GHz\'lik wave\'in wavelength\'i (dalga boyu)?', [['12,5 cm', true], ['12,5 m', false, '3 × 10⁸ / 2,4 × 10⁹ = 0,125 metre.'], ['1,25 mm', false, '0,125 metre kaç santimetre?']], 'Wavelength');
       await b.soyle('Verimli basit bir antenna wavelength\'in yaklaşık dörtte biridir. 2,4 GHz\'de 3,1 cm: telefona sığar. 1 MHz\'lik radyo yayınında ise 75 metre.', { tur: 'iyi' });
       var MO = [['ASK', B1, 'Amplitude değişiyor: büyük = 1, küçük = 0.'], ['FSK', B2, 'Frequency değişiyor: sık = 1, seyrek = 0.'], ['PSK', B3, 'Phase değişiyor: ters dönen wave öbür bit. İlk bitin 1 olduğu biliniyor.']];

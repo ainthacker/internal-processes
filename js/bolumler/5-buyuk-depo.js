@@ -115,7 +115,7 @@
       S.oyun = false; b.panelKapat();
       await b.soyle('K hayatta kaldı. Bilgisayarın açık olduğu sürece bu iş RAM\'in her köşesinde durmadan yapılır.', { tur: 'iyi', gercek: 'refresh command\'larını genellikle CPU\'nun içindeki memory controller verir, işi RAM chip\'i row\'ları sırayla dolaşarak kendisi yapar. Refresh yapılan bölüm o sırada kısa süre veri veremez.' });
       S.tazele(); b.gorev('Şimdi bilgisayarın fişini çek.'); await b.koru(new Promise(function (ok) { b.panel('', h('button', { cls: 'ana', onclick: function () { S.elektrik = false; S.oyun = true; M.ses.tak(); b.panelKapat(); ok(); } }, 'Fişi çek')); })); await olunca(function () { return Bit.sayi(S.bitler()) === 0; }); await b.bekle(600);
-      await b.soyle('Hepsi 0. Refresh yapan kimse kalmadı. Kaydetmediğin belgenin elektrik kesilince <b>yok olmasının</b> nedeni tam olarak bu. Kaydet dediğinde veri, elektriksiz de duran SSD\'ye yazılır.', { gercek: 'charge bir anda yok olmaz. Birkaç saniye, soğukta daha uzun süre kalabilir. Cold boot attack bundan yararlanıp RAM\'deki encryption key\'lerini okumaya çalışır. Güvenlik bölümünde döneceğiz.' });
+      await b.soyle('Hepsi 0. Refresh yapan kimse kalmadı. Kaydetmediğin belgenin elektrik kesilince <b>yok olmasının</b> nedeni tam olarak bu. Kaydet dediğinde veri, elektriksiz de duran SSD\'ye yazılır.', { gercek: 'charge bir anda yok olmaz. Birkaç saniye, soğukta daha uzun süre kalabilir. Cold boot attack bundan yararlanıp RAM\'deki encryption key\'lerini okumaya çalışır.' });
 
       // SRAM
       await sahne(sramSahne, 10.8, 5.2, 3, .1);

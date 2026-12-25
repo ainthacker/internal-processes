@@ -33,6 +33,6 @@ var Dunya = (function () {
   D.led = function (ad) { var l = D.mb.userData.led; for (var k in l) { l[k].m.emissiveIntensity = k === ad ? 3 : 0; l[k].s.visible = k === ad; } };
   D.nesne = function (id) { var u = D.kasa.userData; return D.parcalar[id] || { psu: u.psu, flash: D.mb.userData.flash, dugme: u.dugme, cam: u.cam, monitor: D.oda.monitor }[id]; };
   D.yer = function (id) { var o = D.nesne(id), b = new T.Box3().setFromObject(o); return b.getCenter(new T.Vector3()); };
-  D.AD = { cpu: 'CPU (işlemci)', sogutucu: 'CPU cooler', ram: 'RAM', ssd: 'SSD', gpu: 'GPU (graphics card)', k24: '24 pinli motherboard güç kablosu', k8: 'CPU güç kablosu', kgpu: 'GPU güç kablosu', psu: 'Power supply', flash: 'UEFI firmware chip\'i', dugme: 'Güç düğmesi', cam: 'Cam kapak', monitor: 'Monitör' };
+  D.AD = { cpu: dil('CPU (işlemci)', 'CPU (processor)'), sogutucu: 'CPU cooler', ram: 'RAM', ssd: 'SSD', gpu: 'GPU (graphics card)', k24: dil('24 pinli motherboard güç kablosu', '24-pin motherboard power cable'), k8: dil('CPU güç kablosu', 'CPU power cable'), kgpu: dil('GPU güç kablosu', 'GPU power cable'), psu: 'Power supply', flash: dil('UEFI firmware chip\'i', 'UEFI firmware chip'), dugme: dil('Güç düğmesi', 'Power button'), cam: dil('Cam kapak', 'Glass panel'), monitor: dil('Monitör', 'Monitor') };
   return D;
 })();

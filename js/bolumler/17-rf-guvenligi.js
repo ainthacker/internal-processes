@@ -41,7 +41,7 @@
       S = await lab.ac(izSahne, 14.6, 5, 4.4);
       await b.soyle('Son tür: mesajı okumak ya da taklit etmek yerine <b>duyulmasını engellemek</b>. Buna <b>jamming</b> denir. Alarm merkezinin ölçümlerinden hangi sensor\'de ne olduğunu bul.');
       for (i = 0; i < 3; i++) { S.ciz(i); await lab.sor('<b>' + TL[i][0] + '</b>', Object.keys(TA).map(function (k) { return [TA[k], k === TL[i][4], 'Sırayla bak: packet loss var mı, signal güçlü mü, noise floor normal mi (-95 dBm civarı)?']; }), 'Teşhis ' + (i + 1) + '/3'); }
-      await b.soyle('Güçlü signal\'e rağmen neredeyse bütün packet\'ler kayıp ve noise floor 40 dB yukarıda. Kasıtlı da olabilir, bozuk bir cihaz da. Merkezin yapacağı aynı: bunu <b>sessizce geçmemek</b>.', { tur: 'iyi' });
+      await b.soyle('Güçlü signal\'e rağmen neredeyse bütün packet\'ler kayıp ve noise floor yaklaşık 40 dB yukarıda. Kasıtlı da olabilir, bozuk bir cihaz da. Merkezin yapacağı aynı: bunu <b>sessizce geçmemek</b>.', { tur: 'iyi' });
       await lab.sor('Hangi tasarım jamming\'i en iyi ele alır?', [['Sensor\'ler düzenli "buradayım" yollar, ses kesilirse alarm verilir', true], ['Sensor yalnızca kapı açılınca mesaj yollar', false, 'O mesaj engellenirse merkez hiçbir şey fark etmez.'], ['Mesajlar daha uzun key ile şifrelenir', false, 'Encryption, ulaşmayan mesajı ulaştırmaz.']], 'Supervision');
 
       await lab.sinav([

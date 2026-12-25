@@ -1,5 +1,5 @@
 /* Çalıştırma: test/calistir.sh */
-load('js/cekirdek/bit.js'); load('js/cekirdek/cpu.js'); load('js/cekirdek/teshis.js'); load('js/cekirdek/devre.js'); load('js/cekirdek/bellek.js'); load('js/cekirdek/sistem.js'); load('js/cekirdek/aygit.js'); load('js/cekirdek/sinyal.js');
+load('js/dil.js'); load('js/cekirdek/bit.js'); load('js/cekirdek/cpu.js'); load('js/cekirdek/teshis.js'); load('js/cekirdek/devre.js'); load('js/cekirdek/bellek.js'); load('js/cekirdek/sistem.js'); load('js/cekirdek/aygit.js'); load('js/cekirdek/sinyal.js');
 var n = 0, kotu = 0;
 function es(ad, a, b) { n++; if (JSON.stringify(a) !== JSON.stringify(b)) { kotu++; print('HATA ' + ad + ': ' + JSON.stringify(a) + ' beklenen ' + JSON.stringify(b)); } }
 es('eşik', [Bit.oku(0.98), Bit.oku(1.6), Bit.oku(2.32)], [0, null, 1]);

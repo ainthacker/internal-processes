@@ -2,7 +2,7 @@
   var SARI = Lab.SARI, MAVI = Lab.MAVI, YESIL = Lab.YESIL, KIRMIZI = Lab.KIRMIZI, tablo = Lab.tablo, SOLUK = '#8a97a5', AMBER = '#ffcf94', BUZ = '#9fd4ff', KOTU = '#ff9d92', IYI = '#9df0bf';
   function hx(n, k) { var s = n.toString(16).toUpperCase(); while (s.length < (k || 0)) s = '0' + s; return s; }
 
-  var IDT = [['0D', 'KiGeneralProtectionFault', 'privilege ihlali'], ['0E', 'KiPageFault', 'page fault'], ['51', 'USB controller ISR\'ı', 'klavye, fare'], ['82', 'NVMe controller ISR\'ı', 'SSD'], ['D1', 'clock interrupt\'ı', 'quantum hesabı']];
+  var IDT = [['0D', 'KiGeneralProtectionFault', 'privilege ihlali'], ['0E', 'KiPageFault', 'page fault'], ['61', 'USB controller ISR\'ı', 'klavye, fare'], ['82', 'NVMe controller ISR\'ı', 'SSD'], ['D1', 'clock interrupt\'ı', 'quantum hesabı']];
   function idtSahne(g) { var S = { t: tablo(g, 'INTERRUPT DESCRIPTOR TABLE (kısaltılmış)', 6, 11.6, 0, 6, { y: .5 }) }; S.t[0].yaz([['Vector', .02, SOLUK], ['Gidilecek kod', .18, SOLUK], ['Ne için', .68, SOLUK]]); IDT.forEach(function (x, i) { S.t[i + 1].yaz([[x[0], .02, AMBER], [x[1], .18], [x[2], .68, BUZ]]); }); return S; }
 
   var DUZEY = [[15, 'HIGH_LEVEL', 'her şey maskeli'], [13, 'CLOCK_LEVEL', 'clock'], [8, 'DIRQL (SSD)', 'SSD ISR'], [6, 'DIRQL (USB)', 'USB ISR'], [2, 'DISPATCH_LEVEL', 'DPC, scheduler'], [1, 'APC_LEVEL', 'APC'], [0, 'PASSIVE_LEVEL', 'normal thread\'ler']];

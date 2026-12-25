@@ -1,0 +1,86 @@
+(function () {
+  var T = THREE, SARI = Lab.SARI, MAVI = Lab.MAVI, YESIL = Lab.YESIL, KIRMIZI = Lab.KIRMIZI, tablo = Lab.tablo, kutu = Lab.kutu, levha = Lab.levha, SOLUK = '#8a97a5', AMBER = '#ffcf94', BUZ = '#9fd4ff', KOTU = '#ff9d92', IYI = '#9df0bf';
+
+  function gecisSahne(g) { var S = { c: tablo(g, 'CPU CORE', 4, 4.2, 0, 6), a: tablo(g, 'THREAD A: saved', 4, 4.2, -4.6, 6), t: tablo(g, 'THREAD B: saved', 4, 4.2, 4.6, 6) }, R = ['RIP', 'RSP', 'RAX', 'RBX'], A = ['7FF61A2E', '14FD20', '19', '3'], B = ['7FFB204C', '8FF6A8', 'C0', '1F'];
+    S.ciz = function (kim) { R.forEach(function (r, i) { var v = kim === 'A' ? A[i] : B[i]; S.c[i].yaz([[r, .04, AMBER], [kim ? v : '…', .3]]).isik(kim === 'A' ? SARI : kim === 'B' ? MAVI : 0, .2); S.a[i].yaz([[r, .04, AMBER], [kim === 'A' ? 'on CPU' : A[i], .3, kim === 'A' ? '#6d7885' : '#fff']]); S.t[i].yaz([[r, .04, AMBER], [kim === 'B' ? 'on CPU' : B[i], .3, kim === 'B' ? '#6d7885' : '#fff']]); }); }; S.ciz('A'); return S; }
+
+  /* Hazır kuyrukları, CPU ve bekleyenler */
+  var TH = { A: { ad: 'A', onc: 8, r: 0x9a6a2c }, B: { ad: 'B', onc: 8, r: 0x2f6f9a }, C: { ad: 'C', onc: 4, r: 0x5a7f3a }, D: { ad: 'D', onc: 10, r: 0x8a3f5f } };
+  function zamanSahne(g) {
+    var S = { z: new Sistem.Zaman(), k: {}, bekleyen: ['D'] }, Y = { 10: 5.6, 8: 4.4, 4: 3.2 }; [10, 8, 4].forEach(function (o) { Lab.satir(g, 6.4, 1, 3.2, Y[o], 0x1a2330); levha(1.8, .5, g, -1.1, Y[o], .1).yaz('priority ' + o, '', AMBER); }); levha(5, .42, g, 3.2, 6.45, .1).yaz('READY QUEUES (leftmost goes first)', '', '#c3ccd6');
+    Lab.satir(g, 2.6, 1.7, -4.8, 5.1, 0x3a2f1c); levha(2.6, .42, g, -4.8, 6.25, .1).yaz('CPU: RUNNING', '', '#c3ccd6'); Lab.satir(g, 6.4, 1, 3.2, 1.9, 0x241c26); levha(1.8, .5, g, -1.1, 1.9, .1).yaz('WAITING', '', KOTU);
+    Object.keys(TH).forEach(function (a) { S.k[a] = kutu(g, 1.05, .8, 0, 2, .1, TH[a].r).yaz(a, 'prio ' + TH[a].onc); });
+    S.dur = M.her(function (dt) { Object.keys(TH).forEach(function (a) { var t = TH[a], x, y, i; if (S.z.c === t) { x = -4.8; y = 5.1; } else if ((i = S.bekleyen.indexOf(a)) >= 0) { x = .75 + i * 1.25; y = 1.9; } else { i = S.z.q.filter(function (q) { return q.onc === t.onc; }).indexOf(t); x = .75 + i * 1.25; y = Y[t.onc]; } var p = S.k[a].position, u = Math.min(1, dt * 7); p.x += (x - p.x) * u; p.y += (y - p.y) * u; p.z = .15; }); }); return S;
+  }
+
+  function yarisSahne(g) {
+    var S = {}, sol = tablo(g, 'THREAD 1', 4, 5.4, -4.5, 6, { y: .5 }), sag = tablo(g, 'THREAD 2', 4, 5.4, 4.5, 6, { y: .5 }), x = kutu(g, 2, 1.5, 0, 5, 0, 0x3a2f1c); S.x = x;
+    S.kur = function (kilitli) { S.y = new Sistem.Yaris(kilitli); S.ciz(); };
+    S.ciz = function () { var y = S.y, K = y.kilitli ? [['F0 FF 01', 'lock inc [x]']] : [['8B 01', 'mov eax, [x]'], ['FF C0', 'inc eax'], ['89 01', 'mov [x], eax']]; [sol, sag].forEach(function (t, i) { for (var j = 0; j < 3; j++) t[j].yaz(K[j] ? [[K[j][0], .03, SOLUK], [K[j][1], .34, y.pc[i] > j ? '#6d7885' : '#fff']] : '').isik(K[j] && y.pc[i] === j ? SARI : 0, .3); t[3].yaz([['EAX', .03, AMBER], [y.kilitli ? 'not used' : y.eax[i] == null ? '?' : String(y.eax[i]), .34]]); }); x.yaz('x = ' + y.x, 'in RAM, shared', AMBER); };
+    [sol, sag].forEach(function (t, i) { var o = new T.Group(); g.add(o); t.forEach(function (r) { o.add(r); }); S['t' + (i + 1)] = o; }); S.kur(false); return S;
+  }
+
+  function kilitSahne(g) {
+    var S = {}, sol = tablo(g, 'THREAD 1', 4, 5, -4.7, 6, { y: .5 }), sag = tablo(g, 'THREAD 2', 4, 5, 4.7, 6, { y: .5 }), k = { A: kutu(g, 1.9, 1.1, 0, 5.7), B: kutu(g, 1.9, 1.1, 0, 4.3) };
+    S.kur = function (p) { S.k = new Sistem.Kilit(p); S.ciz(); };
+    S.ciz = function () { [sol, sag].forEach(function (t, i) { S.k.p[i].forEach(function (c, j) { var su = S.k.pc[i] === j, e = su && S.k.engel(i); t[j].yaz([[(c[0] === '+' ? 'Enter' : 'Leave') + '(' + c[1] + ')', .04, S.k.pc[i] > j ? '#6d7885' : '#fff'], [e ? 'waiting' : '', .62, KOTU]]).isik(su ? (e ? KIRMIZI : SARI) : 0, .3); }); }); 'AB'.split('').forEach(function (a) { var s = S.k.sahip[a]; k[a].yaz('Lock ' + a, s == null ? 'free' : 'owner: thread ' + (s + 1)).isik(s == null ? 0 : s ? MAVI : SARI, .3); }); };
+    [sol, sag].forEach(function (t, i) { var o = new T.Group(); g.add(o); t.forEach(function (r) { o.add(r); }); S['t' + (i + 1)] = o; }); return S;
+  }
+
+  Oyun.ekle({ ad: 'Threads and the Scheduler', ozet: 'Share the core among threads, cause a race condition and a deadlock yourself, then fix them.',
+    ogren: ['What belongs to a thread and what the whole process shares', 'What is saved in a context switch', 'How Windows picks the next thread', 'How a race condition happens at the machine code level', 'What causes a deadlock, and the lock ordering rule'],
+    kartlar: [['What do threads of the same process share, and what don\'t they?', 'Shared: address space, heap, global variables, handle table. Not shared: registers, stack, TEB.'], ['How does Windows pick the next thread?', 'It takes the ready thread with the highest priority. Threads of equal priority take turns (round-robin).'], ['What is a quantum?', 'How long a thread can run before the turn passes to others of equal priority.'], ['What is preemption?', 'When a higher-priority thread becomes ready, the running one is interrupted immediately. The interrupted thread goes back to the front of its own queue.'], ['Why isn\'t x++ thread-safe?', 'It is separate steps: read, increment, write. A thread that gets in between can read the old value, and one increment is lost.'], ['How do you prevent a deadlock?', 'If all threads take the locks in the same order, a circular wait can\'t form.']],
+    oyna: async function (b) {
+      var lab = Lab.yonet(b), S = await lab.ac(gecisSahne, 14.6, 5.4, 4.2), i;
+      await b.soyle('The core has a single set of registers, and <b>thread A</b> is running right now. To switch to B, A\'s registers must be saved and B\'s must be loaded. This is called a <b>context switch</b>.');
+      await lab.dugme('Switch to B'); S.ciz(null); M.ses.tik(); await b.bekle(700); S.ciz('B'); M.ses.tak();
+      await b.soyle('RIP changed: the core is now in B\'s code. RSP changed: it is on B\'s stack. For A, time has frozen. When its turn comes again, it continues from the instruction where it stopped, with the same values, and <b>doesn\'t notice it was interrupted</b>.', { gercek: 'user mode registers are saved in the trap frame on entry to the kernel, and the rest go on the thread\'s kernel stack. If B is in another process, CR3 changes too, and with it the address space.' });
+      var OZ = [['Stack', 1, 'Each thread has its own call chain, so it has its own stack too.'], ['Heap', 0, 'An address returned by malloc points to the same data in every thread.'], ['RAX register', 1, 'You just saw it saved and loaded.'], ['Global variable', 0, 'It is in the .data section, a single copy in the address space.'], ['Handle table', 0, 'A file opened by one thread can be used by another.']];
+      for (i = 0; i < OZ.length; i++) { b.gorev('Who does it belong to? (' + (i + 1) + '/5)'); await b.secenek('<b>' + OZ[i][0] + '</b>', [['Private to the thread', !!OZ[i][1], OZ[i][2]], ['Shared in the process', !OZ[i][1], OZ[i][2]]]); }
+      b.gorev(''); await b.soyle('Anything shared is something two threads can touch at the same time. That is where the trouble will come from shortly.', { tur: 'iyi' });
+
+      // Scheduler
+      S = await lab.ac(zamanSahne, 13.6, 6.4, 4.1); var z = S.z; z.hazir(TH.A); z.hazir(TH.B); z.hazir(TH.C);
+      await b.soyle('You are the scheduler. The rules: the ready thread with the <b>highest priority</b> runs. If priorities are equal, it is the <b>leftmost</b> one, the first in the queue. A waiting thread doesn\'t get the CPU.', { gercek: 'priorities in Windows go from 0 to 31, and 16 and above is the real-time range. With several cores, this decision is made per core, taking the thread\'s preferred core into account.' });
+      function bekle(a) { S.bekleyen.push(a); } function uyan(a) { S.bekleyen.splice(S.bekleyen.indexOf(a), 1); z.hazir(TH[a]); }
+      var OLAY = [['The core is idle.', function () {}], ['A\'s quantum ran out, so it moved to the back of its queue.', function () { z.quantum(); }], ['B asked to read a file. It waits until the data arrives.', function () { z.bekle(); bekle('B'); }], ['A mouse event arrived while A was running: D woke up. A was interrupted and went back to the <b>front</b> of its queue.', function () { uyan('D'); z.kesil(); }], ['D finished its work and is waiting for a new event.', function () { z.bekle(); bekle('D'); }], ['B\'s data arrived, so B became ready. Then A\'s quantum ran out.', function () { uyan('B'); z.quantum(); }], ['A and B are both waiting for a response from the network.', function () { z.bekle(); bekle('B'); z.q.splice(z.q.indexOf(TH.A), 1); bekle('A'); }]];
+      for (i = 0; i < OLAY.length; i++) {
+        OLAY[i][1](); await b.bekle(900); b.uyar(OLAY[i][0]); var d = z.sec(), n = {}, ad = {}, y = {}; Object.keys(TH).forEach(function (a) { n[a] = S.k[a]; ad[a] = 'Thread ' + a + ', priority ' + TH[a].onc; y[a] = S.bekleyen.indexOf(a) >= 0 ? a + ' is waiting. Even with the CPU, it would have nothing to do.' : TH[a].onc < d.onc ? 'There is a ready thread with higher priority: ' + d.ad + '.' : 'The priority is equal, but ' + d.ad + ' is ahead in the queue.'; });
+        await b.tikla('Which thread is next? (' + (i + 1) + '/' + OLAY.length + ')', n, d.ad, y, ad); z.calistir(d); M.ses.tak();
+      }
+      await b.bekle(700); await b.soyle('C could run only once everyone else was waiting. If the high-priority threads never waited, C could wait forever: <b>starvation</b>.', { tur: 'iyi', gercek: 'to reduce this, Windows temporarily raises the priority of a thread that hasn\'t run for a long time (priority boost). It also gives a small boost to a thread whose I/O has completed. Both were turned off here.' });
+      await lab.sor('In Task Manager, most processes show 0% CPU. What are their threads doing?', [['They are in the waiting state: for an event, data or a timer', true], ['They are waiting their turn in the ready queue', false, 'If so, an idle core would run them immediately.'], ['They are running very slowly', false, 'A thread is either running or not. A waiting one uses no CPU at all.']], '0% CPU');
+
+      // Race
+      S = await lab.ac(yarisSahne, 15, 5.2, 4.3);
+      await b.soyle('Both threads do the same thing: <span class="mono">x++</span>. x starts at 0, so the result should be 2. But x++ is not one instruction, it is <b>three instructions</b>: read, increment, write. The scheduler can step in at any point between them.');
+      for (var oldu = false; !oldu;) {
+        S.kur(false); b.gorev('Run the instructions in an order that makes the result 1.', 'Clicking a thread runs its next instruction.');
+        Oyun.ipucu = function () { var p = S.y.pc; return p[0] === 1 && p[1] === 0 ? 't2' : p[0] < 3 ? 't1' : 't2'; };
+        await b.koru(new Promise(function (ok) { ['t1', 't2'].forEach(function (t, j) { M.sec(t, S[t], 'Thread ' + (j + 1) + ': next instruction', function () { if (!S.y.adim(j)) return b.uyar('This thread is done.'); M.ses.tik(); S.ciz(); if (S.y.bitti()) { M.secme(); setTimeout(ok, 700); } }); }); })); Oyun.ipucu = null; b.sus(); oldu = S.y.x === 1;
+        if (!oldu) await b.soyle('x = 2. It came out right this time. That is the real danger: the bug <b>doesn\'t always show</b>. After one thread has read x, but before it writes, let the other one in.');
+      }
+      await b.soyle('x = 1: one increment was <b>lost</b>. Both threads read 0, and both wrote 1. This is a <b>race condition</b>. It happens one time in a million, never in testing, but at the customer\'s.', { tur: 'kotu', gercek: 'on two cores these two streams really do run at the same time. Even inc [x], which is a single instruction, is not atomic (indivisible) between cores.' });
+      S.kur(true); await b.soyle('The fix: <span class="mono">lock inc</span>. The <b>lock</b> prefix makes the read-increment-write <b>atomic</b> (indivisible) as far as the other cores are concerned.', { gercek: 'the core holds on to that cache line during the operation, and the others wait. In Windows, InterlockedIncrement uses this.' });
+      b.gorev('Run them in any order you like.'); Oyun.ipucu = function () { return S.y.pc[0] ? 't2' : 't1'; }; await b.koru(new Promise(function (ok) { ['t1', 't2'].forEach(function (t, j) { M.sec(t, S[t], 'Thread ' + (j + 1), function () { if (!S.y.adim(j)) return; M.ses.tik(); S.ciz(); if (S.y.bitti()) { M.secme(); setTimeout(ok, 700); } }); }); })); Oyun.ipucu = null;
+      await b.soyle('x = 2, whichever order you choose. There is no gap left to step into.', { tur: 'iyi' });
+
+      // Deadlock
+      S = await lab.ac(kilitSahne, 14.8, 5.4, 4.2); var P1 = ['+A', '+B', '-B', '-A'], P2 = ['+B', '+A', '-A', '-B'];
+      await b.soyle('For a single number, atomic is enough. To protect several pieces of data together, you use a <b>lock</b>: a thread takes it with <span class="mono">EnterCriticalSection</span> and releases it when done. If the lock is taken, the next thread waits. There are two locks here.');
+      async function kilit(p, hedef, gorev, ipucu) {
+        for (;;) { S.kur(p); b.gorev(gorev); Oyun.ipucu = ipucu; await b.koru(new Promise(function (ok) { ['t1', 't2'].forEach(function (t, j) { M.sec(t, S[t], 'Thread ' + (j + 1) + ': next instruction', function () { var e = S.k.engel(j), yap = S.k.adim(j); S.ciz(); if (!yap) b.uyar(e ? 'Thread ' + (j + 1) + ' is waiting: the other thread holds the lock.' : 'This thread is done.'); else { b.sus(); M.ses.tik(); } if (S.k.kilitlendi() || S.k.bitti()) { M.secme(); setTimeout(ok, 900); } }); }); })); Oyun.ipucu = null; b.sus(); if (S.k.kilitlendi() === hedef) return; await b.soyle('Both finished without a problem. Get each thread to hold one lock while it wants the other.'); } }
+      await kilit([P1, P2], true, 'Get both threads into a state where they wait forever.', function () { return S.k.pc[0] === 0 ? 't1' : 't2'; }); M.ses.hata();
+      await b.soyle('<b>Deadlock.</b> Thread 1 holds A and waits for B. Thread 2 holds B and waits for A. Neither lets go. CPU usage is 0%, and the program looks frozen.', { tur: 'kotu', gercek: 'Windows doesn\'t resolve a deadlock like this by itself. The "Not responding" text appears when a window hasn\'t processed messages for around 5 seconds. The cause may or may not be a deadlock.' });
+      await lab.sor('What is the simplest permanent fix?', [['All threads take the locks in the same order: A first, then B', true], ['Raise the priority of thread 2', false, 'Priority decides who gets the CPU. Both are waiting for a lock, not the CPU.'], ['Remove the locks', false, 'Then the race condition comes back.']], 'The fix');
+      await kilit([P1, P1], false, 'The order is now the same. Try to cause a deadlock again, then finish both.', function () { return S.k.engel(0) || S.k.pc[0] > 3 ? 't2' : 't1'; });
+      await b.soyle('It didn\'t happen, and it can\'t: a thread that couldn\'t get A isn\'t holding B either. A <b>circular wait</b> can\'t form.', { tur: 'iyi' });
+
+      await lab.sinav([
+        { s: 'A program is frozen and CPU usage is 0%. What do you suspect first?', o: [['A deadlock, or waiting for something that will never come', true], ['Infinite loop', false, 'An infinite loop uses CPU and keeps a core fully busy.'], ['Race condition', false, 'A race produces wrong results. By itself it doesn\'t freeze a program at 0% CPU.']] },
+        { s: 'On an 8-core computer, a program is frozen and CPU usage is 12-13%. What do you suspect first?', o: [['One thread is in an infinite loop, filling one core', true], ['Deadlock', false, 'Threads in a deadlock wait. They don\'t use CPU.'], ['Out of memory', false, 'The usage is exactly 1/8. That is a clue.']], son: '100 / 8 = 12.5. A single thread can run on only one core at a time.', g: 'if the cores have Hyper-Threading, Task Manager counts logical processors, and the percentage changes accordingly.' },
+        { kod: 'if (!list.Contains(k))\n    list.Add(k);', s: 'Two threads run this on a shared list without a lock. What can happen?', o: [['The same element can be added twice, or the list can be corrupted', true], ['Deadlock', false, 'There is no lock, so there can be no deadlock.'], ['No problem, it checks first', false, 'The other thread can get in between the check and the add.']], son: 'The check-then-act pattern is a race condition too. Both must be inside the same lock.' },
+        { s: 'A high-priority thread is computing nonstop. On a single core, what happens to a thread at priority 4?', o: [['It can hardly ever run', true], ['When its quantum comes, they share half and half', false, 'Taking turns happens only among threads of equal priority.'], ['The priorities are averaged', false, 'There is no such rule.']], son: 'That is why raising the priority is usually the wrong fix.' }]);
+      await b.soyle('You saw how CPU time is shared and why shared data is dangerous. In the previous chapter, two processes used the same address but ended up at different pages. Who does this translation, and how? Up next: <b>Virtual Memory</b>.', { dugme: 'Finish the chapter' });
+    } });
+})();
