@@ -69,7 +69,12 @@ var Oyun = (function () {
       h('div', { cls: 'liste' }, h('button', { cls: 'ana', onclick: function () { oyna(sonraki); } }, kayit.biten ? (kayit.biten >= bolumler.length ? dil('Son bölümü yeniden oyna', 'Replay the last chapter') : dil('Devam et', 'Continue')) : dil('Oyuna başla', 'Start the game')),
         h('button', { onclick: bolumSec }, dil('Bölümler', 'Chapters')), h('button', { onclick: defter }, dil('Defter', 'Notebook') + (v ? ' (' + v + dil(' tekrar)', ' to review)') : '')),
         h('button', { onclick: function () { kayit.ses = !kayit.ses; M.ses.ac(kayit.ses); sakla(); this.textContent = sesYazi(); } }, sesYazi()),
-        h('button', { onclick: function () { Dil.sec(dil('en', 'tr')); } }, dil('Dil / Language: Türkçe', 'Language / Dil: English'))));
+        h('button', { onclick: dilSec }, dil('Dil / Language', 'Language / Dil'))));
+  }
+  function dilSec() {
+    var m = menuAc(true), l = h('div', { cls: 'liste' });
+    Dil.diller.forEach(function (d) { var secili = d[0] === Dil.kod; l.append(h('button', { cls: secili ? 'ana' : '', lang: d[0], ariaPressed: String(secili), onclick: function () { if (secili) anaMenu(); else Dil.sec(d[0]); } }, d[1] + (secili ? ' ✓' : ''))); });
+    m.append(h('h2', {}, dil('Dil seç', 'Choose a language')), l, h('p', { cls: 'slogan', style: 'margin-top:24px' }, dil('İlerlemen ve defterin iki dilde ortaktır.', 'Your progress and notebook are shared between the languages.')), h('button', { onclick: anaMenu }, dil('Geri', 'Back')));
   }
   function bolumSec() {
     var m = menuAc(true), l = h('div', { cls: 'bolumler' });
